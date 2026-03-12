@@ -11,6 +11,9 @@ services:
     depends_on:
       - broker
       - minio-init
+    networks:
+      - bigdata-network
+
   producer:
     build:
       context: ../
@@ -24,3 +27,9 @@ services:
       - ../data:/app/data
     depends_on:
       - broker
+    networks:
+      - bigdata-network
+
+# networks:
+#   bigdata-network:
+#     name: bigdata-network

@@ -9,6 +9,8 @@ services:
       MINIO_ROOT_USER: admin
       MINIO_ROOT_PASSWORD: password
     command: server /data --console-address ":9001"
+    networks:
+      - bigdata-network
 
   minio-init:
     image: minio/mc:latest
@@ -21,3 +23,9 @@ services:
       /usr/bin/mc mb myminio/data;
       exit 0;
       "
+    networks:
+      - bigdata-network
+
+# networks:
+#   bigdata-network:
+#     name: bigdata-network
