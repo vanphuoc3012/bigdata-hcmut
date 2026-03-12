@@ -1,0 +1,4 @@
+include:
+  - docker-compose.kafka.yaml
+  - docker-compose.minio.yaml
+  - docker-compose.consumer.yaml

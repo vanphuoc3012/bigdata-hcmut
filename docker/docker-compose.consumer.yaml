@@ -1,0 +1,26 @@
+services:
+  consumer:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.consumer
+    container_name: spark-consumer
+    environment:
+      - KAFKA_BOOTSTRAP_SERVERS=broker:19092
+      - MINIO_ENDPOINT=http://minio:9000
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - broker
+      - minio-init
+  producer:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.producer
+    container_name: spark-producer
+    environment:
+      - KAFKA_BOOTSTRAP_SERVERS=broker:19092
+      - DATA_DIR=/app/data
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ../data:/app/data
+    depends_on:
+      - broker
